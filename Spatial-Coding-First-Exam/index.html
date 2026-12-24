@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta name="description" content="Spatial Coding First Exam evaluates 12 VLM configurations on 120 real scenes. Explore GPT-6.3 Astra [Max] and the full-scene leaderboard and robot trajectories transferred from simulation to hardware.">
+  <title>Spatial Coding First Exam — Benchmark &amp; Reconstructions</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="data/benchmark.js"></script>
+  <script defer src="data/depthData.js"></script>
+  <script defer src="data/scenes.js"></script>
+  <script defer src="tables.js"></script>
+  <script defer src="viewers.js"></script>
+  <script defer src="data/inputs.js"></script>
+  <script defer src="research.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#leaderboard">Skip to results</a>
+<header class="mast"><div class="wrap mast-in"><a class="brand" href="#top"><img src="assets/favicon.svg" alt="">Spatial Coding First Exam</a>
+<button class="menu-toggle" id="menu-toggle" type="button" aria-controls="section-nav" aria-expanded="false" hidden>Sections <span aria-hidden="true">⌄</span></button>
+<nav id="section-nav" aria-label="Sections"><a href="#overview">Overview</a><a href="#leaderboard">Leaderboard</a><a href="#workflow">Workflow</a><a href="#inputs">Inputs</a><a href="#depth">Depth</a><a href="#scale">Scale</a><a href="#examples">Reconstructions</a><a href="#sim2sim2sim">Sim2Sim2Sim</a><a href="#real2sim2real">Real2Sim2Real</a><a href="#citation">Cite</a></nav></div></header>
+<main>
+<section class="wrap overview" id="overview" tabindex="-1" aria-labelledby="overview-title">
+  <header class="overview-heading">
+    <div>
+      <p class="overview-label">Overview</p>
+      <h1 id="overview-title">Spatial Coding <em>First Exam</em></h1>
+      <p class="question">Evaluating Native Spatial Coding of VLMs in Metric Space</p>
+    </div>
+    <div class="overview-links">
+      <a class="report-download" href="technical_report.pdf" download aria-label="Download technical report (PDF)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/></svg>
+        Report <span>PDF</span>
+      </a>
+      <a class="dataset-link" href="https://drive.google.com/drive/folders/1MGjYLJ2O5zMn9bbh4WlFNugTtOCVM_9s?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="Dataset and predictions on Google Drive (opens in a new tab)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3.5"/><path d="M3 5v14c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5V5M3 12c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5"/></svg>
+        <span>Dataset<span class="prediction-label"> &amp; predictions</span></span>
+      </a>
+      <span class="code-link" aria-disabled="true">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span>Code<small>Coming soon</small></span>
+      </span>
+    </div>
+  </header>
+  <div class="byline"><p><span>Wanshui Gan<sup>*†</sup></span>, <span>Jinghao Yan<sup>*</sup></span>, <span>Kaixu Chen<sup>*</sup></span>, <span>Xinyu Lian<sup>*</sup></span>, <span>Qiao Yu<sup>*</sup></span>, <span>Junjie Liu</span>, <span>Jinlong Jiang</span>, <span>Yingxiang Xu</span>, <span>Xueyuan Wei</span>, <span>Yixuan Yang</span>, <span>Xudong Xu</span>, <span>Peizhou Cao</span>, <span>Tao Lu</span>, <span>Linna Yin</span>, <span>Zhaoyang Lyu<sup>‡</sup></span>, <span>Tianfan Xue</span>, <span>Bin Zhao</span>, <span>Chunhua Shen</span>, <span>Weinan Zhang</span></p>
+    <div class="credits"><span>* Core contributor</span><span>† Project lead</span><span>‡ Corresponding author</span><a href="#citation">Cite this report</a></div>
+  </div>
+  <figure class="overview-figure" aria-labelledby="overview-caption">
+    <figcaption id="overview-caption">From a single photograph to a scene built to scale</figcaption>
+    <a class="overview-original" href="assets/overview/teaser.png" aria-label="Open the original figure at full resolution">
+      <img src="assets/overview/teaser.png" width="2628" height="1517" fetchpriority="high" alt="120 scenes across six datasets. GPT-6.3 Astra [Max] leads 12 configurations and beats Depth Anything 3 on AbsRel and δ₁. The lower panels show Phone Placement @ Simulation and Liquid Pouring @ Wet Lab.">
+    </a>
+    <div class="report-result">
+      <div><strong>GPT-6.3 Astra [Max] · 79.51 / 100</strong>
+        <p>Across six datasets, GPT-6.3 Astra [Max] was the only VLM to outperform Depth Anything 3 (DA3) on both mean AbsRel and δ₁.</p>
+        <p>Default weights · 50% geometry, 25% semantics, 25% appearance</p>
+      </div>
+      <div class="report-links"><a class="text-action" href="#leaderboard">View ranking</a><a class="report-link" href="technical_report.pdf#page=6">Main results · p. 6</a></div>
+    </div>
+  </figure>
+</section>
+<div class="wrap">
+  <div class="hero overview-examples">
+    <div><h2>From photograph<br>to reconstruction</h2><p class="question">A vision-language model writes a Blender program to place objects in 3D. Compare its render with the photograph that guided it.</p><a class="text-action" href="#workflow">Follow a geometry revision ↘</a></div>
+    <figure class="hero-plate" id="hero-carousel" aria-label="Scene reconstruction examples">
+      <figcaption><strong id="hero-domain">Driving</strong><span id="hero-dataset">nuScenes</span><span class="plate-id" id="hero-id">scene-0968</span></figcaption>
+      <div class="hero-pair">
+        <figure><img id="hero-input" src="examples/nuScenes_scene-0968/reference_rgb.jpg" alt="Photograph of a tree-lined city street"><figcaption>Input photograph</figcaption></figure>
+        <figure><img id="hero-render" src="examples/nuScenes_scene-0968/astra63_max_rgb.jpg" alt="Reconstruction of the same tree-lined city street"><figcaption>GPT-6.3 Astra [Max] render</figcaption></figure>
+      </div>
+      <div class="plate-foot" id="hero-controls" hidden>
+        <div class="scene-link"><span id="hero-position"></span><a href="#examples" id="inspect-scene">Inspect scene <span aria-hidden="true">↘</span></a></div>
+        <div class="slide-controls"><button type="button" id="hero-prev" aria-label="Previous scene">←</button><button type="button" id="hero-play">Pause</button><button type="button" id="hero-next" aria-label="Next scene">→</button></div>
+      </div>
+    </figure>
+  </div>
+  <div class="stats"><div><strong>120</strong><span>Real scenes</span></div><div><strong>6</strong><span>Datasets</span></div><div><strong>12</strong><span>Report configurations</span></div><a href="#leaderboard" id="hero-leader"><span>Best Overall · report weights</span><strong id="hero-score"></strong><b id="hero-model"></b></a></div>
+</div>
+
+<section id="leaderboard" class="section wrap">
+  <div class="section-title"><div><h2>Leaderboard</h2><p>The full benchmark compares 12 configurations on 120 scenes, each reconstructed from one uncalibrated RGB image. <span id="ranking-comparison"></span></p><div class="report-links"><a class="report-link" href="technical_report.pdf#page=6">Full comparison · p. 6</a><a class="report-link" href="technical_report.pdf#page=16">Score definitions · p. 16</a><a class="report-link" href="technical_report.pdf#page=17">GPT-6.3 results by dataset · p. 17</a></div></div><span class="snapshot">Updated · Dec 22, 2026</span></div>
+  <div class="toolbar">
+    <label>Stage<select id="stage"><option value="final">Final result</option><option value="round8">Round 8 snapshot</option></select></label>
+    <label>Dataset<select id="dataset"></select></label>
+    <label>Cohort<select id="cohort"><option value="all">Full scene list</option><option value="common">Archived shared subset</option></select></label>
+    <label class="check"><input type="checkbox" id="show-raw">Raw metrics</label>
+    <button class="action push" id="export">Download CSV</button>
+  </div>
+  <details id="weights"><summary>Score weights · Geometry / Semantics / Appearance <span id="ratio"></span></summary><div class="weight-grid" id="weight-inputs"></div><button class="action" id="reset">Restore default weights</button></details>
+  <div class="rank-key" id="rank-key"><span>Higher rank</span><i aria-hidden="true"></i><span>Lower rank</span><span>Bold marks the best quality score in each column.</span></div>
+  <p class="swipe-note">Swipe sideways to compare metrics. Model names stay in view.</p>
+  <div class="table-box" tabindex="0" aria-label="Leaderboard, scroll for additional metrics"><table id="rank-table" aria-describedby="rank-key rank-note"><thead></thead><tbody></tbody></table></div>
+  <p class="note" id="rank-note" role="status"></p>
+  <p id="usage-note" class="note">Cost and time are per-scene means across all 120 scenes. Costs are estimates based on recorded usage. DeepSeek’s range spans off-peak and peak prices. <a class="report-link" href="technical_report.pdf#page=17">Usage and pricing</a></p>
+  <p class="transfer-result" id="effort-note"><strong>Reasoning effort matters.</strong> On the full benchmark, raising GPT-6 Astra’s effort from High to Max increases Overall from 56.64 to 68.14 at the default weights. Estimated mean cost rises from $0.81 to $5.82 per scene.</p>
+  <details id="downloads">
+    <summary>Download the benchmark and predictions</summary>
+    <p>Open <a class="report-link" href="https://drive.google.com/drive/folders/1MGjYLJ2O5zMn9bbh4WlFNugTtOCVM_9s?usp=sharing" target="_blank" rel="noopener noreferrer">Google Drive</a> and download individual files. The source datasets retain their own access and usage terms.</p>
+    <p>For all 120 scenes, download <code>benchmark120_v1.zip</code> from <code>01_Dataset</code> and the predictions ZIP from <code>03_Reconstructions</code>. The <a class="report-link" href="technical_report.pdf#page=16">scoring formulas in Appendix A</a> explain how the six dataset scores are combined.</p>
+  </details>
+  <details><summary>Scoring and coverage</summary><p>The report assigns 50% to geometry because navigation and grasping depend on accurate distances and object positions. Semantics and appearance each receive 25%. Changing the weights affects only this table and its CSV export. The overview always shows the report score.</p>
+    <p>Within each dataset, geometry averages δ₁ and 1 / (1 + AbsRel). δ₁ is the share of valid reference pixels where the larger of predicted / reference depth and its reciprocal is below 1.25. Missing predictions count as errors. Semantic mIoU pools class counts across scenes. Appearance averages SSIM and 1 − LPIPS after clipping each to [0, 1]. We compute these components before averaging datasets equally and express scores on a 0–100 scale.</p>
+    <p><strong>3D Point Error (3D PE)</strong> averages the distance in metres between predicted and reference 3D points at the same pixel. Each depth map uses its own camera intrinsics. We apply no scale or pose alignment.</p>
+    <p><strong>Chamfer distance (CD)</strong> averages nearest-neighbour distances in both directions between the two visible surfaces, using up to 8,192 sampled pixels. A match can fall at another pixel. <strong>3D coverage</strong> gives the percentage of valid reference pixels with valid predictions.</p>
+    <p>We report these distances separately from Overall. A 10% depth error corresponds to 2 m at 20 m and just 5 cm at 0.5 m. Both distances also exclude missing pixels, so read them alongside coverage. <a class="report-link" href="technical_report.pdf#page=18">Definitions and dataset results</a></p>
+    <p>Mean API costs use recorded tokens and the report’s price schedule. Missing usage can lower estimates. CSV exports include separate low and high costs in USD. The archived snapshots retain the original ten configurations and metrics.</p>
+    <p>The tables show δ values, mIoU and coverage as percentages. CSV files retain fractions for these metrics except 3D coverage, which is in percent. Only configurations with complete coverage receive a rank. † marks partial results. Ranks use unrounded values. Round 8 uses the earliest saved eight-round or early-completion snapshot. The archived shared subset covers 90 scenes for final results and 21 for Round 8 across all datasets. These subsets differ, so comparing them does not isolate the effect of extra rounds.</p></details>
+</section>
+
+<section id="workflow" class="band"><div class="section wrap">
+  <div class="section-title"><div><h2>Main experiment workflow</h2><p>These examples use GPT-6 Astra [High]. The model turns a single photograph into a Blender scene, inspects a render and revises its code. Compare the same camera view before and after an edit to object position, orientation or size.</p></div></div>
+  <div class="geo-toolbar" role="group" aria-label="Workflow comparison"><button type="button" data-geo-mode="revision" aria-pressed="true">Geometry revisions</button><button type="button" data-geo-mode="evaluation" aria-pressed="false">Evaluated outputs</button></div>
+  <p class="geo-swipe">Swipe across the images to compare stages.</p>
+  <article class="geo-case geo-driving">
+    <header><h3>Driving</h3><span class="mono">nuScenes / scene-0560</span></header>
+    <div class="geo-info" data-phase="revision"><div><strong>Shift the left SUV</strong><p>The SUV moves 0.50 m to the left in camera coordinates. Its depth stays at 5.80 m.</p></div><div class="geo-value"><small>Lateral position</small><b>−3.25 → −3.75 m</b></div></div>
+    <div class="geo-info" data-phase="evaluation" hidden><div><strong>Accepted scene · round 2</strong><p>RGB, depth and semantic maps share the same target viewpoint.</p></div><div class="geo-value"><small>Final depth AbsRel ↓</small><b>0.232</b></div></div>
+    <div class="geo-strip" data-phase="revision"><figure><a href="assets/workflow/scene-0560/input.webp" aria-label="Enlarge driving Input RGB"><img loading="lazy" src="assets/workflow/scene-0560/input.webp" width="960" height="540" alt="Shift the left SUV: Input RGB"></a><figcaption>Input RGB</figcaption></figure><figure><a href="assets/workflow/scene-0560/round-1.webp" aria-label="Enlarge driving Round 1 · first build"><img loading="lazy" src="assets/workflow/scene-0560/round-1.webp" width="640" height="360" alt="Shift the left SUV: Round 1 · first build"></a><figcaption>Round 1 · first build</figcaption></figure><figure><a href="assets/workflow/scene-0560/round-2.webp" aria-label="Enlarge driving Round 2 · after feedback"><img loading="lazy" src="assets/workflow/scene-0560/round-2.webp" width="640" height="360" alt="Shift the left SUV: Round 2 · after feedback"></a><figcaption>Round 2 · after feedback</figcaption></figure></div>
+    <div class="geo-strip" data-phase="evaluation" hidden><figure><a href="assets/workflow/scene-0560/rgb.webp" aria-label="Enlarge driving Final RGB"><img loading="lazy" src="assets/workflow/scene-0560/rgb.webp" width="640" height="360" alt="Shift the left SUV: Final RGB"></a><figcaption>Final RGB</figcaption></figure><figure><a href="assets/workflow/scene-0560/depth.webp" aria-label="Enlarge driving Metric depth"><img loading="lazy" src="assets/workflow/scene-0560/depth.webp" width="640" height="360" alt="Shift the left SUV: Metric depth"></a><figcaption>Metric depth</figcaption></figure><figure><a href="assets/workflow/scene-0560/semantic.webp" aria-label="Enlarge driving Semantic labels"><img loading="lazy" src="assets/workflow/scene-0560/semantic.webp" width="640" height="360" alt="Shift the left SUV: Semantic labels"></a><figcaption>Semantic labels</figcaption></figure></div>
+  </article>
+  <article class="geo-case geo-room">
+    <header><h3>Room</h3><span class="mono">ScanNet++ / 07ff1c45bb</span></header>
+    <div class="geo-info" data-phase="revision"><div><strong>Rotate the meeting table</strong><p>The tabletop and its surrounding red chairs rotate together about a point on the floor. Look at the angle of the near table edge.</p></div><div class="geo-value"><small>Floor-plane rotation</small><b>+0.43 rad (≈25°)</b></div></div>
+    <div class="geo-info" data-phase="evaluation" hidden><div><strong>Accepted scene · round 3</strong><p>RGB, depth and semantic maps share the same target viewpoint.</p></div><div class="geo-value"><small>Final depth AbsRel ↓</small><b>0.184</b></div></div>
+    <div class="geo-strip" data-phase="revision"><figure><a href="assets/workflow/07ff1c45bb/input.webp" aria-label="Enlarge room Input RGB"><img loading="lazy" src="assets/workflow/07ff1c45bb/input.webp" width="960" height="720" alt="Rotate the meeting table: Input RGB"></a><figcaption>Input RGB</figcaption></figure><figure><a href="assets/workflow/07ff1c45bb/round-1.webp" aria-label="Enlarge room Round 1 · first build"><img loading="lazy" src="assets/workflow/07ff1c45bb/round-1.webp" width="643" height="482" alt="Rotate the meeting table: Round 1 · first build"></a><figcaption>Round 1 · first build</figcaption></figure><figure><a href="assets/workflow/07ff1c45bb/round-2.webp" aria-label="Enlarge room Round 2 · after feedback"><img loading="lazy" src="assets/workflow/07ff1c45bb/round-2.webp" width="643" height="482" alt="Rotate the meeting table: Round 2 · after feedback"></a><figcaption>Round 2 · after feedback</figcaption></figure></div>
+    <div class="geo-strip" data-phase="evaluation" hidden><figure><a href="assets/workflow/07ff1c45bb/rgb.webp" aria-label="Enlarge room Final RGB"><img loading="lazy" src="assets/workflow/07ff1c45bb/rgb.webp" width="640" height="480" alt="Rotate the meeting table: Final RGB"></a><figcaption>Final RGB</figcaption></figure><figure><a href="assets/workflow/07ff1c45bb/depth.webp" aria-label="Enlarge room Metric depth"><img loading="lazy" src="assets/workflow/07ff1c45bb/depth.webp" width="640" height="480" alt="Rotate the meeting table: Metric depth"></a><figcaption>Metric depth</figcaption></figure><figure><a href="assets/workflow/07ff1c45bb/semantic.webp" aria-label="Enlarge room Semantic labels"><img loading="lazy" src="assets/workflow/07ff1c45bb/semantic.webp" width="640" height="480" alt="Rotate the meeting table: Semantic labels"></a><figcaption>Semantic labels</figcaption></figure></div>
+  </article>
+  <article class="geo-case geo-tabletop">
+    <header><h3>Tabletop</h3><span class="mono">GraspNet / graspnet_scene_0136</span></header>
+    <div class="geo-info" data-phase="revision"><div><strong>Reshape the red bowl</strong><p>The model narrows the bowl and lowers its rim. Its maximum profile height falls from 8.7 to 7.9 cm.</p></div><div class="geo-value"><small>Maximum radius</small><b>14.9 → 13.6 cm</b></div></div>
+    <div class="geo-info" data-phase="evaluation" hidden><div><strong>Accepted scene · round 2</strong><p>RGB, depth and semantic maps share the same target viewpoint.</p></div><div class="geo-value"><small>Final depth AbsRel ↓</small><b>1.087</b></div></div>
+    <div class="geo-strip" data-phase="revision"><figure><a href="assets/workflow/graspnet_scene_0136/input.webp" aria-label="Enlarge tabletop Input RGB"><img loading="lazy" src="assets/workflow/graspnet_scene_0136/input.webp" width="960" height="540" alt="Reshape the red bowl: Input RGB"></a><figcaption>Input RGB</figcaption></figure><figure><a href="assets/workflow/graspnet_scene_0136/round-1.webp" aria-label="Enlarge tabletop Round 1 · first build"><img loading="lazy" src="assets/workflow/graspnet_scene_0136/round-1.webp" width="640" height="360" alt="Reshape the red bowl: Round 1 · first build"></a><figcaption>Round 1 · first build</figcaption></figure><figure><a href="assets/workflow/graspnet_scene_0136/round-2.webp" aria-label="Enlarge tabletop Round 2 · after feedback"><img loading="lazy" src="assets/workflow/graspnet_scene_0136/round-2.webp" width="640" height="360" alt="Reshape the red bowl: Round 2 · after feedback"></a><figcaption>Round 2 · after feedback</figcaption></figure></div>
+    <div class="geo-strip" data-phase="evaluation" hidden><figure><a href="assets/workflow/graspnet_scene_0136/rgb.webp" aria-label="Enlarge tabletop Final RGB"><img loading="lazy" src="assets/workflow/graspnet_scene_0136/rgb.webp" width="640" height="360" alt="Reshape the red bowl: Final RGB"></a><figcaption>Final RGB</figcaption></figure><figure><a href="assets/workflow/graspnet_scene_0136/depth.webp" aria-label="Enlarge tabletop Metric depth"><img loading="lazy" src="assets/workflow/graspnet_scene_0136/depth.webp" width="640" height="360" alt="Reshape the red bowl: Metric depth"></a><figcaption>Metric depth</figcaption></figure><figure><a href="assets/workflow/graspnet_scene_0136/semantic.webp" aria-label="Enlarge tabletop Semantic labels"><img loading="lazy" src="assets/workflow/graspnet_scene_0136/semantic.webp" width="640" height="360" alt="Reshape the red bowl: Semantic labels"></a><figcaption>Semantic labels</figcaption></figure></div>
+  </article>
+  <dialog id="geo-dialog" aria-labelledby="geo-dialog-title"><div class="geo-dialog-bar"><strong id="geo-dialog-title"></strong><button type="button" id="geo-close">Close</button></div><img id="geo-large" alt=""><div class="geo-dialog-bar"><button type="button" id="geo-prev">← Previous</button><button type="button" id="geo-play">Play stages</button><button type="button" id="geo-next">Next →</button></div></dialog>
+</div></section>
+
+<section id="inputs" class="section wrap">
+  <div class="section-title"><div><h2>How much do extra views help?</h2>
+  <p>We tested GPT-6 Astra [High] on the same 120 targets. With one calibrated view, 60.3% of depth predictions pass the δ₁ threshold. Adding two views raises the six-dataset mean to 71.3% with a narrow baseline and 75.5% with a wide baseline.</p>
+  <div class="report-links"><a href="technical_report.pdf#page=6" class="report-link">Input ablation · p. 6</a><a href="technical_report.pdf#page=19" class="report-link">Gains by dataset · p. 19</a></div></div>
+  <label class="filter">Dataset<select id="ablation-scope"></select></label></div>
+  <div class="table-box" tabindex="0" role="region" aria-label="Input ablation"><table id="ablation"><thead><tr><th>Camera input</th><th>δ₁ ↑ (%)</th><th>AbsRel ↓</th><th>RMSE ↓ (m)</th><th>mIoU ↑ (%)</th><th>LPIPS ↓</th></tr></thead><tbody></tbody></table></div>
+  <p id="ablation-delta" class="transfer-result" role="status"></p>
+  <p class="note">Each three-view input includes the target and two other views with camera intrinsics and relative poses. The gray row provides an uncalibrated reference. Only the three calibrated rows share the same experimental setup.</p>
+</section>
+
+<section id="depth" class="section wrap">
+  <div class="section-title"><div><h2>GPT-6.3 Astra [Max] leads all five dedicated depth models<br>on mean AbsRel and δ₁</h2><p>Across six equally weighted datasets, GPT-6.3 Astra [Max] achieves <strong>48.95% lower AbsRel</strong> (0.0824 vs. 0.1615) and <strong>18.87 percentage points higher δ₁</strong> (92.95% vs. 74.08%) than Depth Anything 3, the strongest dedicated model on both metrics. GPT-6.3 Astra [Max] and four depth models receive one uncalibrated RGB image. Metric3D v2 and the additional GPT-6 Astra [High] run marked ‡ receive camera intrinsics. Relative changes use unrounded values.</p><div class="report-links"><a class="report-link" href="technical_report.pdf#page=8">Depth comparison · p. 8</a><a class="report-link" href="technical_report.pdf#page=9">Metric scale in scene programs · p. 9</a></div></div><a class="action" href="data/depth_comparison.csv" download>Download depth CSV</a></div>
+  <div class="rank-key"><span>Higher rank</span><i aria-hidden="true"></i><span>Lower rank</span><span>Bold marks the best value in each column.</span></div>
+  <p class="swipe-note">Swipe sideways to compare domains and the six-dataset average.</p>
+  <div class="depth-matrix-scroll" tabindex="0" role="region" aria-label="Depth comparison across scene domains">
+    <table id="depth-matrix" aria-label="Depth error and accuracy by domain" aria-describedby="depth-caption">
+      <colgroup></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup>
+      <thead><tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="2">Driving</th><th scope="colgroup" colspan="2">Indoor</th><th scope="colgroup" colspan="2">Tabletop</th><th scope="colgroup" colspan="2">Macro average</th></tr>
+      <tr><th scope="col">AbsRel ↓</th><th scope="col">δ₁ ↑ (%)</th><th scope="col">AbsRel ↓</th><th scope="col">δ₁ ↑ (%)</th><th scope="col">AbsRel ↓</th><th scope="col">δ₁ ↑ (%)</th><th scope="col">AbsRel ↓</th><th scope="col">δ₁ ↑ (%)</th></tr></thead>
+    </table>
+  </div>
+  <p class="note" id="depth-caption">On tabletop scenes, GPT-6.3 Astra [Max] reaches 96.9% δ₁ compared with 74.5% for Depth Anything 3. UniDepthV2 leads on driving and indoor δ₁. Each domain averages two datasets. ‡ marks methods given true camera intrinsics.</p>
+  <details class="depth-details"><summary>Explore depth metrics by dataset and input</summary>
+  <div class="toolbar"><label>Dataset or domain<select id="depth-scope"></select></label><label>Methods<select id="family"><option value="all">All methods</option><option value="depth_baseline">Dedicated depth models</option><option value="vlm_code">Scene programs</option></select></label></div>
+  <div class="table-box" tabindex="0" aria-label="Depth comparison"><table id="depth-table"><thead></thead><tbody></tbody></table></div>
+  <p class="note">This ranking compares methods given only RGB. The table shows δ values and depth coverage as percentages. The depth CSV stores them as fractions. δ₁, δ₂ and δ₃ use depth-ratio thresholds of 1.25, 1.25² and 1.25³, respectively. RMSE and SqRel are in metres.</p>
+  <h3 class="subheading">Calibrated references</h3><p class="small">Metric3D v2 and GPT-6 Astra [High] also receive the camera intrinsics in these runs. Both rows use the selected scope.</p>
+  <div class="table-box" tabindex="0" aria-label="Calibrated depth reference"><table id="calibrated"><thead></thead><tbody></tbody></table></div>
+  </details>
+</section>
+
+<section id="scale" class="section wrap">
+  <div class="section-title"><div><h2>What sets the scale?</h2>
+  <p>A single photograph leaves absolute distances ambiguous. In the scene programs generated by GPT-6.3 Astra [Max], a camera height, a worktop or a familiar object can supply the missing measurement.</p>
+  <div class="report-links"><a class="report-link" href="technical_report.pdf#page=9">Metric scale in scene programs · p. 9</a></div></div></div>
+  <div class="selectors" id="scale-picker" role="group" aria-label="Scale reference">
+    <button type="button" data-index="0">Driving</button><button type="button" data-index="1">Indoor</button><button type="button" data-index="2">Tabletop</button>
+  </div>
+  <div class="scale-layout">
+    <figure><img id="scale-image" loading="lazy" alt=""><figcaption id="scale-source" class="mono"></figcaption></figure>
+    <div class="scale-controls"><h3 id="scale-title"></h3><p id="scale-context"></p>
+    <label class="numberline" for="scale-assumption"><span id="scale-input-label"></span><output id="scale-reading" for="scale-assumption"></output></label>
+    <input id="scale-assumption" type="range" aria-describedby="scale-description">
+    <div class="limits mono"><span id="scale-min"></span><span id="scale-max"></span></div>
+    <div class="numberline"><span id="scale-output-label"></span><output id="scale-change" for="scale-assumption"></output></div>
+    <div class="scale-bars" aria-hidden="true"><i></i><b></b></div>
+    <div class="numberline"><span id="scale-base" class="small"></span><button id="scale-reset">Reset</button></div></div>
+  </div>
+  <p class="note" id="scale-description">Move the slider to calculate how the inferred distance changes with one assumption. The image shows the original rendering. This calculation holds the camera rays fixed and does not rerun the model.</p>
+</section>
+
+<section id="examples" class="band tinted"><div class="section wrap">
+  <div class="section-title"><div><h2>Compare reconstructions</h2><p>Compare three examples from the paper, then explore RGB, semantics and depth across 18 more scenes. Each score describes one image.</p></div></div>
+  <div class="featured">
+    <div class="numberline"><h3>Featured examples</h3><a class="report-link" href="assets/featured/figure5.pdf">Figure 5 · PDF</a></div>
+    <p class="small">Three additional scenes from the report. Lower LPIPS means a closer visual match to the input.</p>
+    <div class="selectors" id="featured-picker" role="group" aria-label="Featured scene">
+      <button data-index="0">KITTI 2015</button><button data-index="1">ScanNet++</button><button data-index="2">YCB-Video</button>
+    </div>
+    <p id="featured-scene" class="mono"></p><div class="featured-grid" id="featured-grid"></div>
+  </div>
+  <h3>Explore all 12 configurations</h3><p class="small">The gallery uses three scenes per dataset, selected by mean mIoU across the original model cohort. Switching models keeps the same scene.</p>
+  <div class="toolbar"><label>Scene<select id="scene"></select></label><label>Model<select id="gallery-model"></select></label><label>View<select id="modality"><option value="rgb">RGB</option><option value="semantic">Semantic</option><option value="depth">Depth</option></select></label></div>
+  <div class="gallery-main"><div class="wipe" id="wipe"><img id="pred" loading="lazy" alt=""><img id="ref" loading="lazy" alt=""><span class="wipe-line"></span><b class="ref-tag">Reference</b><b class="pred-tag">Reconstruction</b><input type="range" id="split" min="0" max="100" value="50" aria-label="Reference image share"></div>
+    <div class="gallery-info"><span class="mono" id="gallery-dataset"></span><h3 id="gallery-scene"></h3><p id="gallery-caption"></p><dl id="gallery-scores"></dl><p class="small">Drag the divider or use the arrow keys to compare the same view.</p></div></div>
+  <div id="legend" class="legend"></div><div id="thumbs" class="thumbs" aria-label="Choose a model reconstruction"></div>
+</div></section>
+
+<section id="sim2sim2sim" class="section wrap">
+  <div class="section-title"><div><h2>Sim2Sim2Sim</h2><p>We use GPT Astra models for both simulation and hardware experiments. These tasks are separate from the 120-scene benchmark. For each reconstruction condition, a trial succeeds only if the plan passes the planning checks and completes the task after a reset in the original simulator. Direct planning is judged by execution alone.</p></div></div>
+  <figure class="sim-transfer">
+    <a href="assets/sim2sim2sim-figure-7.png" aria-label="Open Figure 7 at full resolution"><img src="assets/sim2sim2sim-figure-7.png" width="2592" height="1432" loading="lazy" alt="Examples of accident avoidance, desk-lamp navigation and phone placement under four planning conditions, with success rates for each domain at right."></a>
+    <figcaption><strong>Figure 7. Reconstruction accuracy and downstream task success.</strong> Blue and orange indicate end-to-end success and failure. Each example shows three trials. Each bar aggregates 15 trials across five scenes. For desk-lamp navigation, the illustrated AbsRel excludes the window region. <a href="assets/sim2sim2sim-figure-7.png">View full size</a></figcaption>
+  </figure>
+  <p class="transfer-result"><strong>Depth assistance improved average depth accuracy and end-to-end success in all three domains.</strong> Under the same planning budget, successes rose from 12 to 14 of 15 trials in driving, 5 to 9 indoors and 5 to 7 on the tabletop.</p>
+  <div class="report-links"><a class="report-link" href="technical_report.pdf#page=10">Simulation results · p. 10</a><a class="report-link" href="technical_report.pdf#page=20">Results by task · p. 20</a></div>
+  <p class="note"><strong>Desk-lamp navigation (R3).</strong> Both conditions completed 3/3 replays, but only depth-assisted plans passed the planning checks. End-to-end success thus rose from 0/3 to 3/3. AbsRel fell from 0.0223 to 0.0091 outside the window region but rose from 0.0231 to 0.0267 over all valid pixels. Domain averages use the full valid mask.</p>
+</section>
+
+<section id="real2sim2real" class="section wrap">
+  <div class="section-title"><div><h2>Real2Sim2Real</h2><p>A Franka robot executes either a fixed trajectory prepared in simulation or a sequence of actions proposed online. Both modes use calibrated external and wrist-camera RGB views.</p><div class="report-links"><a class="report-link" href="technical_report.pdf#page=11">Hardware results · p. 11</a><a class="report-link" href="technical_report.pdf#page=21">Resource accounting and videos · p. 21</a></div></div></div>
+  <div class="robot-grid"><div><div class="cinema"><video id="robot-video" controls preload="none" playsinline width="1280" height="960" aria-label="Robot fixed replay"></video></div><p class="note" id="video-caption" aria-live="polite"></p></div>
+    <div class="film-list"><h3>Robot replays</h3><div id="films"></div><figure id="grasp"><img loading="lazy" src="media/grasp-pose.webp" alt="Simulation-selected grasp on the lower cylinder body and online grasp near the rim"><figcaption>The lower grasp leaves the cylinder opening clear during the tilt.</figcaption></figure></div></div>
+  <h3 class="subheading">Physical execution results</h3><p class="small">Calls are split into preparation and physical execution. Fixed replay uses no model calls during execution. Online control requests up to five waypoints per call. Token totals cover recorded usage only.</p>
+  <div class="table-box" tabindex="0" aria-label="Physical execution results"><table id="robot-results"><thead><tr><th>Task</th><th>Execution mode</th><th>Reported outcome</th><th>Calls before / during</th><th>Recorded tokens</th></tr></thead><tbody></tbody></table></div>
+  <p class="note"><strong>Two-fruit placement.</strong> Both methods succeeded. Preparing the fixed plan used 46.2% fewer recorded tokens than online control and required no calls during replay.</p>
+  <p class="note"><strong>Liquid pouring.</strong> The fixed plan grasped the cylinder below the rim, poured the water and returned the cylinder to the table. Neither online trial completed the pour. <a class="report-link" href="technical_report.pdf#page=12">Compare the grasps</a></p>
+</section>
+<section id="citation" class="section wrap">
+  <div class="section-title"><div><h2>Cite this report</h2><div class="report-links"><a href="technical_report.pdf" class="report-link">Technical report</a><a href="citation.bib" class="report-link" download>Download BibTeX</a></div></div>
+  <button id="cite-copy" class="action">Copy BibTeX</button></div>
+  <pre id="bibtex" tabindex="0">@techreport{gan2026spatialcoding,
+  title = {Spatial Coding First Exam: Evaluating Native Spatial Coding of {VLMs} in Metric Space},
+  author = {Wanshui Gan and
+            Jinghao Yan and
+            Kaixu Chen and
+            Xinyu Lian and
+            Qiao Yu and
+            Junjie Liu and
+            Jinlong Jiang and
+            Yingxiang Xu and
+            Xueyuan Wei and
+            Yixuan Yang and
+            Xudong Xu and
+            Peizhou Cao and
+            Tao Lu and
+            Linna Yin and
+            Zhaoyang Lyu and
+            Tianfan Xue and
+            Bin Zhao and
+            Chunhua Shen and
+            Weinan Zhang},
+  institution = {Shanghai Artificial Intelligence Laboratory},
+  year = {2026},
+  url = {https://ganwanshui.github.io/Spatial-Coding-First-Exam/technical_report.pdf}
+}</pre><span id="copy-feedback" role="status"></span>
+</section>
+</main>
+<dialog id="figure-view" aria-label="Enlarged figure">
+  <div class="figure-tools">
+    <button type="button" data-scale="1">Fit</button>
+    <button type="button" data-scale="2">2×</button>
+    <button type="button" data-scale="4">4×</button>
+    <button type="button" id="figure-close">Close</button>
+  </div>
+  <div id="figure-pan" tabindex="0" role="region" aria-label="Scroll to explore the figure"><img alt=""></div>
+  <a class="text-action" id="figure-file">Open original image</a>
+</dialog>
+<footer><div class="wrap"><a class="brand" href="#top"><img src="assets/favicon.svg" alt="">Spatial Coding First Exam</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>
