@@ -176,9 +176,8 @@ details{border-top:1px solid var(--line);padding:12px 0}details summary{width:fi
 .report-download{background:var(--blue)}
 .report-download span{font-size:.75rem;letter-spacing:.025em;border:1px solid #ffffff96;border-radius:4px;padding:2px 4px}
 .dataset-link{background:#087467}
-.overview-links .code-link{background:#e3e7e5;color:#34483f;cursor:default;padding-block:5px}
-.code-link small{display:block;font-size:.75rem;font-weight:400;white-space:nowrap}
-@media(max-width:420px){.code-link svg{display:none}.code-link{text-align:center}}
+.code-link{background:#24292f}
+.code-link:hover{background:#0d1117}
 .report-download:hover{background:#173992}
 .dataset-link:hover{background:#045c52}
 .overview-links a:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
